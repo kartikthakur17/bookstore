@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books4MU | Product Details</title>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* --- PRODUCT PAGE CUSTOM STYLES --- */
+    .product-section {
+      padding-top: 10rem;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .product-images {
+      flex: 1 1 45rem;
+      text-align: center;
+    }
+
+    .product-images img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 1rem;
+      box-shadow: var(--box-shadow);
+    }
+
+    .thumbnail-list {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .thumbnail-list img {
+      width: 70px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: .5rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    .thumbnail-list img.active {
+      border-color: var(--green);
+    }
+
+    .product-details {
+      flex: 1 1 45rem;
+    }
+
+    .product-details h2 {
+      font-size: 2.8rem;
+      color: var(--black);
+    }
+
+    .product-details p {
+      font-size: 1.5rem;
+      color: var(--light-color);
+      line-height: 1.8;
+      margin: 1rem 0;
+    }
+
+    .product-price {
+      font-size: 2.2rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .quantity-box {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin: 1rem 0;
+    }
+
+    .quantity-box input {
+      width: 60px;
+      text-align: center;
+      border: var(--border);
+      border-radius: .4rem;
+      font-size: 1.6rem;
+    }
+
+    .product-buttons {
+      display: flex;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .btn.buy-now {
+      background: var(--dark-color);
+    }
+
+    /* Tabs */
+    .product-tabs {
+      margin-top: 3rem;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 2rem;
+      border-bottom: var(--border);
+    }
+
+    .tab-buttons button {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      padding: 1rem;
+      cursor: pointer;
+      color: var(--light-color);
+    }
+
+    .tab-buttons button.active {
+      color: var(--green);
+      border-bottom: 2px solid var(--green);
+    }
+
+    .tab-content {
+      display: none;
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--light-color);
+      line-height: 1.8;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @media (max-width: 991px) {
+      .product-section {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-1">
+    <a href="index.html" class="logo"><i class="fas fa-book"></i> Books4MU</a>
+    <form class="search-form">
+      <input type="search" placeholder="search here..." id="search-box">
+      <label for="search-box" class="fas fa-search"></label>
+    </form>
+    <div class="icons">
+      <a href="cart.html" class="fas fa-shopping-cart"></a>
+      <div id="login-btn" class="fas fa-user"></div>
+    </div>
+  </div>
+
+  <div class="header-2">
+    <nav class="navbar">
+      <a href="index.html">home</a>
+      <a href="index.html#featured">featured</a>
+      <a href="index.html#arrivals">category</a>
+      <a href="index.html#reviews">reviews</a>
+      <a href="feedback.html">feedback</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i> cart</a>
+    </nav>
+  </div>
+</header>
+
+<!-- PRODUCT SECTION -->
+<section class="product-section">
+  <div class="product-images">
+    <img id="mainImage" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="Book">
+    <div class="thumbnail-list">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" class="active" alt="Book Thumb 1">
+      <img src="https://images.unsplash.com/photo-1528209392022-02d0f96f6a09" alt="Book Thumb 2">
+      <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e" alt="Book Thumb 3">
+    </div>
+  </div>
+
+  <div class="product-details">
+    <h2>The Great Adventure</h2>
+    <p>An inspiring journey through courage, discovery, and dreams. This story of adventure and resilience will keep you turning every page.</p>
+    <div class="product-price">$14.99</div>
+
+    <div class="quantity-box">
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" min="1" value="1">
+    </div>
+
+    <div class="product-buttons">
+      <button class="btn add-to-cart" 
+              data-title="The Great Adventure" 
+              data-price="14.99" 
+              data-img="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f">
+        <i class="fas fa-cart-plus"></i> Add to Cart
+      </button>
+      <button class="btn buy-now">Buy Now</button>
+    </div>
+
+    <!-- TABS -->
+    <div class="product-tabs">
+      <div class="tab-buttons">
+        <button class="active" data-tab="desc">Description</button>
+        <button data-tab="details">Details</button>
+        <button data-tab="reviews">Reviews</button>
+      </div>
+
+      <div class="tab-content active" id="desc">
+        <p>“The Great Adventure” is a tale of human perseverance and exploration. Follow the protagonist through breathtaking landscapes and emotional highs that inspire readers to embrace courage and curiosity.</p>
+      </div>
+
+      <div class="tab-content" id="details">
+        <ul>
+          <li>Author: John Doe</li>
+          <li>Publisher: InspireBooks</li>
+          <li>Language: English</li>
+          <li>ISBN: 978-1234567890</li>
+          <li>Pages: 320</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="reviews">
+        <p><strong>⭐ 4.7/5</strong> — Based on 250+ readers.</p>
+        <p>“Absolutely captivating! A must-read for explorers and dreamers.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+  <div class="box-container">
+    <div class="box">
+      <h3>our locations</h3>
+      <a href="#"><i class="fas fa-map-marker-alt"></i> India</a>
+      <a href="#"><i class="fas fa-map-marker-alt"></i> USA</a>
+    </div>
+    <div class="box">
+      <h3>quick links</h3>
+      <a href="index.html"><i class="fas fa-arrow-right"></i> home</a>
+      <a href="index.html#featured"><i class="fas fa-arrow-right"></i> featured</a>
+      <a href="index.html#arrivals"><i class="fas fa-arrow-right"></i> category</a>
+      <a href="index.html#reviews"><i class="fas fa-arrow-right"></i> reviews</a>
+      <a href="feedback.html"><i class="fas fa-arrow-right"></i> feedback</a>
+      <a href="cart.html"><i class="fas fa-arrow-right"></i> cart</a>
+    </div>
+    <div class="box">
+      <h3>contact info</h3>
+      <a href="#"><i class="fas fa-phone"></i> 9167064054</a>
+      <a href="#"><i class="fas fa-envelope"></i> kordepriyanka1118@gmail.com</a>
+    </div>
+  </div>
+  <div class="credit">created by <span>SIVA TS</span> | ©2025 All rights reserved</div>
+</section>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+  // Image Switcher
+  const mainImage = document.getElementById('mainImage');
+  const thumbs = document.querySelectorAll('.thumbnail-list img');
+
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      thumbs.forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      mainImage.src = thumb.src;
+    });
+  });
+
+  // Tabs logic
+  const tabButtons = document.querySelectorAll('.tab-buttons button');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Buy Now click
+  document.querySelector('.buy-now').addEventListener('click', () => {
+    alert('Thank you for your interest! Checkout functionality coming soon.');
+  });
+</script>
+
+</body>
+</html>

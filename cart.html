@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books4MU | Shopping Cart</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ---- CART PAGE CUSTOM STYLES ---- */
+    .cart-container {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: var(--box-shadow);
+      padding: 2rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: var(--border);
+      flex-wrap: wrap;
+    }
+    .cart-item img {
+      width: 90px;
+      border-radius: .5rem;
+    }
+    .cart-item-details h3 {
+      font-size: 1.8rem;
+      color: var(--black);
+    }
+    .cart-item-details p {
+      font-size: 1.3rem;
+      color: var(--light-color);
+    }
+    .cart-summary h3 {
+      font-size: 2rem;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+    .remove-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: .4rem .8rem;
+      border-radius: .3rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-1">
+    <a href="index.html" class="logo"><i class="fas fa-book"></i> Books4MU</a>
+    <div class="icons">
+      <a href="cart.html" class="fas fa-shopping-cart"></a>
+      <div id="login-btn" class="fas fa-user"></div>
+    </div>
+  </div>
+
+  <div class="header-2">
+    <nav class="navbar">
+      <a href="index.html">home</a>
+      <a href="index.html#featured">featured</a>
+      <a href="index.html#arrivals">category</a>
+      <a href="index.html#reviews">reviews</a>
+      <a href="feedback.html">feedback</a>
+    </nav>
+  </div>
+</header>
+
+<!-- CART SECTION -->
+<section class="cart" style="padding-top:8rem; min-height:70vh;">
+  <h1 class="heading"><span>Your Cart</span></h1>
+
+  <div id="cart-items" class="cart-container" style="max-width:900px; margin:auto;"></div>
+
+  <div id="cart-summary" style="max-width:900px;margin:2rem auto;text-align:right;">
+    <h3 style="font-size:2rem;">Subtotal: <span id="subtotal">$0.00</span></h3>
+    <a href="#" class="btn" id="checkout-btn" style="margin-top:1rem;">Proceed to Checkout</a>
+  </div>
+</section>
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="checkout-modal">
+  <div class="checkout-content">
+    <span id="close-checkout" class="close-btn">&times;</span>
+    <h2>Checkout</h2>
+    <form id="checkout-form">
+      <label>Name:</label>
+      <input type="text" id="customer-name" placeholder="Your Full Name" required>
+
+      <label>Email:</label>
+      <input type="email" id="customer-email" placeholder="you@example.com" required>
+
+      <label>Address:</label>
+      <textarea id="customer-address" placeholder="Shipping Address" required></textarea>
+
+      <label>Payment Info:</label>
+      <input type="text" id="payment-info" placeholder="Card Number" required>
+
+      <button type="submit" class="btn-confirm">Confirm Order</button>
+    </form>
+    <div id="checkout-success" class="checkout-success" style="display:none;">
+      <h3>Thank you for your order!</h3>
+      <p>Your order has been placed successfully. We will contact you shortly.</p>
+      <button id="success-close" class="btn-confirm">Close</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Checkout Modal Styles */
+.checkout-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.checkout-content {
+  background: #fff;
+  border-radius: 1rem;
+  max-width: 500px;
+  width: 90%;
+  padding: 2rem;
+  position: relative;
+  box-shadow: var(--box-shadow);
+  font-family: inherit;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font-size: 2rem;
+  color: #ff5722;
+  cursor: pointer;
+}
+
+.checkout-content h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--black);
+}
+
+.checkout-content label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: .5rem;
+  color: var(--black);
+  font-weight: 500;
+}
+
+.checkout-content input,
+.checkout-content textarea {
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid #ccc;
+  border-radius: .3rem;
+  font-size: 1rem;
+}
+
+.checkout-content textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.btn-confirm {
+  display: block;
+  width: 100%;
+  padding: .7rem;
+  margin-top: 1.5rem;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: .4rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-confirm:hover {
+  background: #e64a19;
+}
+
+.checkout-success {
+  text-align: center;
+  padding: 1rem;
+}
+
+.checkout-success h3 {
+  color: var(--primary-color);
+  margin-bottom: .5rem;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+
+<script>
+const checkoutBtn = document.getElementById('checkout-btn');
+const checkoutModal = document.getElementById('checkout-modal');
+const closeCheckout = document.getElementById('close-checkout');
+const checkoutForm = document.getElementById('checkout-form');
+const successDiv = document.getElementById('checkout-success');
+const successClose = document.getElementById('success-close');
+
+// Show modal
+checkoutBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  if(cart.length === 0) {
+    alert('Your cart is empty!');
+    return;
+  }
+  checkoutModal.style.display = 'flex';
+  checkoutForm.style.display = 'block';
+  successDiv.style.display = 'none';
+});
+
+// Close modal
+closeCheckout.addEventListener('click', () => {
+  checkoutModal.style.display = 'none';
+});
+successClose.addEventListener('click', () => {
+  checkoutModal.style.display = 'none';
+});
+
+// Handle checkout
+checkoutForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const name = document.getElementById('customer-name').value;
+  const email = document.getElementById('customer-email').value;
+  const address = document.getElementById('customer-address').value;
+  const payment = document.getElementById('payment-info').value;
+
+  // Here you could send data to backend instead of alert
+  // Show success message
+  checkoutForm.style.display = 'none';
+  successDiv.style.display = 'block';
+
+  // Clear cart
+  localStorage.removeItem('cart');
+  renderCart(); // refresh cart display
+});
+</script>
+
+
+<!-- FOOTER -->
+<section class="footer">
+  <div class="box-container">
+    <div class="box">
+      <h3>our locations</h3>
+      <a href="#"><i class="fas fa-map-marker-alt"></i> India</a>
+      <a href="#"><i class="fas fa-map-marker-alt"></i> USA</a>
+    </div>
+    <div class="box">
+      <h3>quick links</h3>
+      <a href="index.html"><i class="fas fa-arrow-right"></i> home</a>
+      <a href="index.html#featured"><i class="fas fa-arrow-right"></i> featured</a>
+      <a href="index.html#arrivals"><i class="fas fa-arrow-right"></i> category</a>
+      <a href="index.html#reviews"><i class="fas fa-arrow-right"></i> reviews</a>
+      <a href="feedback.html"><i class="fas fa-arrow-right"></i> feedback</a>
+    </div>
+    <div class="box">
+      <h3>contact info</h3>
+      <a href="#"><i class="fas fa-phone"></i> 9167064054</a>
+      <a href="#"><i class="fas fa-envelope"></i> kordepriyanka1118@gmail.com</a>
+    </div>
+  </div>
+  <div class="credit">created by <span>SIVA TS</span> | ©2025 All rights reserved</div>
+</section>
+
+<script>
+  // Load and display cart items
+  function renderCart() {
+    const cartContainer = document.getElementById('cart-items');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let subtotal = 0;
+
+    cartContainer.innerHTML = '';
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = '<p style="text-align:center;font-size:1.6rem;">Your cart is empty.</p>';
+      document.getElementById('subtotal').textContent = '$0.00';
+      return;
+    }
+
+    cart.forEach((item, index) => {
+      const price = parseFloat(item.price); // ✅ Ensure price is numeric
+      const quantity = parseInt(item.quantity);
+      const itemTotal = price * quantity;
+      subtotal += itemTotal;
+
+      cartContainer.innerHTML += `
+        <div class="cart-item">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <img src="${item.img}" alt="${item.title}">
+            <div>
+              <h3>${item.title}</h3>
+              <p>$${price.toFixed(2)}</p>
+            </div>
+          </div>
+          <div>
+            <input type="number" min="1" value="${quantity}" data-index="${index}" class="qty" style="width:60px;text-align:center;border:1px solid #ccc;border-radius:.3rem;">
+            <button data-index="${index}" class="remove-btn">Remove</button>
+          </div>
+        </div>`;
+    });
+
+    document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+  }
+
+  // Quantity change
+  document.addEventListener('input', (e) => {
+    if (e.target.classList.contains('qty')) {
+      const index = e.target.dataset.index;
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart[index].quantity = parseInt(e.target.value);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+  });
+
+  // Remove item
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('remove-btn')) {
+      const index = e.target.dataset.index;
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+  });
+
+  renderCart();
+</script>
+
+<script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

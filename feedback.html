@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Books4MU</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #27ae60;
+      --secondary: #219150;
+      --light: #f9f9f9;
+      --dark: #333;
+      --gray: #777;
+      --radius: 1rem;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    h1.heading {
+      color: white;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .feedback-box {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 480px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feedback-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 6px;
+      background: var(--primary);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group input,
+    .input-group textarea,
+    .input-group select {
+      width: 100%;
+      padding: 1.2rem;
+      font-size: 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      outline: none;
+      background: #fdfdfd;
+    }
+
+    .input-group textarea {
+      resize: none;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      color: var(--gray);
+      background: white;
+      padding: 0 0.3rem;
+      font-size: 1rem;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label,
+    .input-group textarea:focus + label,
+    .input-group textarea:not(:placeholder-shown) + label,
+    .input-group select:focus + label,
+    .input-group select:not([value=""]) + label {
+      top: -0.7rem;
+      left: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .success-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s ease;
+      z-index: 1000;
+    }
+
+    .success-popup.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .success-popup i {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .success-popup p {
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: white;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .feedback-box {
+        padding: 2rem 1.5rem;
+      }
+      h1.heading {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="heading"><i class="fas fa-comment-dots"></i> Your Feedback</h1>
+
+  <div class="feedback-box">
+    <form id="feedbackForm">
+      <div class="input-group">
+        <input type="text" id="name" placeholder=" " required>
+        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="email" placeholder=" " required>
+        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+      </div>
+
+      <div class="input-group">
+        <select id="rating" required>
+          <option value="" disabled selected hidden></option>
+          <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+          <option value="4">⭐⭐⭐⭐ Good</option>
+          <option value="3">⭐⭐⭐ Average</option>
+          <option value="2">⭐⭐ Poor</option>
+          <option value="1">⭐ Very Poor</option>
+        </select>
+        <label for="rating"><i class="fas fa-star"></i> Rating</label>
+      </div>
+
+      <div class="input-group">
+        <textarea id="message" rows="4" placeholder=" " required></textarea>
+        <label for="message"><i class="fas fa-pencil-alt"></i> Your Feedback</label>
+      </div>
+
+      <button type="submit" class="btn">Submit Feedback</button>
+    </form>
+  </div>
+
+  <div class="success-popup" id="successPopup">
+    <i class="fas fa-check-circle"></i>
+    <p>Thank you! Your feedback has been submitted 💚</p>
+  </div>
+
+  <footer>
+    © 2025 Books4MU | All Rights Reserved
+  </footer>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const popup = document.getElementById("successPopup");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const rating = document.getElementById("rating").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !rating || !message) {
+        alert("⚠️ Please fill out all fields!");
+        return;
+      }
+
+      const feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+      feedbacks.push({
+        name,
+        email,
+        rating,
+        message,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+      // Reset form
+      form.reset();
+
+      // Show success popup
+      popup.classList.add("active");
+      setTimeout(() => popup.classList.remove("active"), 2500);
+    });
+  </script>
+</body>
+</html>
